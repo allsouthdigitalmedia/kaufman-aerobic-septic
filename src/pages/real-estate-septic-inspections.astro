@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/real-estate-septic-inspections/"),
+  buildServiceSchema({
+    name: "Real Estate Aerobic Septic Inspections in Forney, Terrell, Crandall & Kaufman, TX",
+    description:
+      "Pre-closing aerobic septic inspections for home buyers and sellers across Kaufman County, plus plain-English help transferring your mandatory county maintenance contract at closing.",
+    path: "/real-estate-septic-inspections/",
+  }),
+];
+---
+
+<BaseLayout
+  title="Real Estate Septic Inspections | Buying a Home in Kaufman County"
+  description="Buying a house with an aerobic septic system in Forney, Terrell, Crandall, or Kaufman? Learn why a pre-closing septic inspection avoids $1,000+ surprises and how permit and contract transfers work."
+  canonicalPath="/real-estate-septic-inspections/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="For Home Buyers, Sellers & Local Realtors"
+    breadcrumbLabel="Real Estate Septic Inspections"
+    title="Buying a Home With Aerobic Septic in Forney, Terrell, or Crandall?"
+    intro="Moving out from Dallas or the suburbs onto your first Kaufman County home with septic? A dedicated pre-closing inspection catches hidden $1,000+ pump problems before your option period ends—and helps you set up your county contract cleanly."
+    ctaLabel="Book a Pre-Closing Inspection"
+  />
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Does a Standard Home Inspector Check the Aerobic Septic System?
+            </h2>
+            <p class="text-slate-700">
+              Usually no—a general home inspector may flush toilets to see if drains flow, but they rarely open tank lids, measure air pump pressure, test float switches, or verify county permit compliance.
+            </p>
+            <p class="text-slate-700">
+              Hiring a TCEQ-licensed aerobic specialist during your option period gives you a real look inside the tanks and control box. Catching a failing $1,000+ air pump or effluent pump, cracked riser, or broken spray zone before closing lets you negotiate repairs or credits with the seller.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Does the Septic Permit Transfer When I Buy a House in Kaufman County?
+            </h2>
+            <p class="text-slate-700">
+              Yes, the septic permit stays with the property and transfers automatically at closing—but the maintenance contract does not automatically carry over in your name. As the new homeowner, you must sign and file a maintenance contract with Kaufman County Development Services (or the City of Terrell inside Terrell's OSSF jurisdiction) right away.
+            </p>
+            <p class="text-slate-700">
+              Because Kaufman County requires a continuous maintenance contract for the life of the system, setting yours up the week you close prevents surprise delinquent-contract letters later.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Does a Pre-Closing Real Estate Septic Inspection Cover?
+            </h2>
+            <p class="text-slate-700">
+              A real estate aerobic inspection goes deeper than a quick routine checkup so you know the true condition of every working part before signing closing papers.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
+              <li class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <strong class="block text-pine-950 mb-1">Tank Lids, Risers &amp; Sludge Depth</strong>
+                Checks for cracked concrete or fiberglass lids, groundwater leaks, and whether the tank needs pumping now ($400–$750).
+              </li>
+              <li class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <strong class="block text-pine-950 mb-1">Air Pump &amp; Spray Pump Health</strong>
+                Measures aerator output and runs the effluent pump to spot weak motors before they turn into $500–$1,200 replacements.
+              </li>
+              <li class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <strong class="block text-pine-950 mb-1">Control Box, Alarm &amp; Floats</strong>
+                Tests the red light, audible buzzer, timer settings, and every float switch inside the pump tank.
+              </li>
+              <li class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <strong class="block text-pine-950 mb-1">Sprinklers, Drip Field &amp; Records</strong>
+                Verifies every spray head pops up cleanly, checks for soggy zones, and confirms the county permit matches the bedroom count.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Q4 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              First Time Owning a Home With Septic? Here Are 4 Easy Habits
+            </h2>
+            <p class="text-slate-700">
+              Living on an aerobic system feels almost identical to city sewer once you know four simple rules: spread out heavy laundry loads across the week, never flush wipes or pour grease down drains, only use wastewater-grade calcium hypochlorite septic tablets (never pool chlorine or bleach), and keep your annual maintenance contract active.
+            </p>
+            <p class="text-slate-700">
+              If your inspector walks you through the yard during the inspection, ask them to point out the silence button on the alarm box, your sprinkler heads, and the chlorine tube—it takes five minutes and gives you total peace of mind on move-in day.
+            </p>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="real-estate-form"
+            defaultService="Real Estate Pre-Closing Septic Inspection"
+            heading="Schedule a Pre-Closing Inspection"
+            subheading="Tell us your option-period deadline and property city so we can get you on the schedule fast."
+          />
+
+          <div class="rounded-xl bg-pine-50 border border-pine-700/20 p-5 space-y-2 text-sm">
+            <p class="font-bold text-pine-950">City Guides for Home Buyers</p>
+            <ul class="space-y-2 text-pine-900">
+              <li><a href="/forney-tx/" class="underline hover:text-clay-700">Buying in Forney &amp; Heartland &rarr;</a></li>
+              <li><a href="/terrell-tx/" class="underline hover:text-clay-700">Buying in Terrell (City vs. County OSSF) &rarr;</a></li>
+              <li><a href="/crandall-tx/" class="underline hover:text-clay-700">Buying in Crandall &amp; Combine &rarr;</a></li>
+              <li><a href="/kaufman-tx/" class="underline hover:text-clay-700">Buying in Kaufman &amp; rural county lots &rarr;</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="In Your Option Period Right Now?"
+    body="Don't close blind on a septic system. Request a fast real estate aerobic inspection anywhere in Forney, Terrell, Crandall, or Kaufman."
+    buttonText="Book Pre-Closing Inspection"
+  />
+</BaseLayout>

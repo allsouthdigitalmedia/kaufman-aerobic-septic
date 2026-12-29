@@ -1,0 +1,152 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/aerobic-system-inspections/"),
+  buildServiceSchema({
+    name: "TCEQ 4-Month Aerobic System Inspections in Kaufman County, TX",
+    description:
+      "Scheduled 4-month aerobic septic inspections, on-site service tagging, county reporting, and lapsed contract catch-up inspections across Kaufman County, TX.",
+    path: "/aerobic-system-inspections/",
+  }),
+];
+---
+
+<BaseLayout
+  title="4-Month Aerobic System Inspections in Kaufman County, TX"
+  description="Learn what a TCEQ-licensed inspector checks during every 4-month aerobic septic visit in Kaufman County, how on-site tagging and county reporting work, and how to catch up a lapsed contract."
+  canonicalPath="/aerobic-system-inspections/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Every 4 Months · 3 Visits Per Year"
+    breadcrumbLabel="Aerobic System Inspections"
+    title="How 4-Month Aerobic System Inspections Work in Kaufman County"
+    intro="Wondering what your septic technician actually does when they stop by three times a year—or how to clear up a missed inspection notice from the county? Here is the plain-English walkthrough."
+    ctaLabel="Schedule an Inspection"
+  />
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Who Is Allowed to Inspect My Aerobic Septic System?
+            </h2>
+            <p class="text-slate-700">
+              In Texas, TCEQ licenses individual maintenance providers—not just companies—to inspect and service aerobic septic systems. That means the person signing off on your inspection report holds an active state license in their own name.
+            </p>
+            <p class="text-slate-700">
+              Every standard residential aerobic system in Kaufman County must be inspected once every 4 months (3 times a year). You do not need to be home for routine visits as long as gates are unlocked and dogs are put up safely.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Does a Technician Check During a 4-Month Inspection?
+            </h2>
+            <p class="text-slate-700">
+              A thorough inspection takes about 20 to 30 minutes and checks the electrical, mechanical, and water-quality health of your tanks and sprinklers so small issues get fixed before they trigger an alarm.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <p class="font-bold text-pine-950 text-sm">Air Pump &amp; Filter</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Checks air pressure, listens for worn diaphragms, and cleans the air filter so bacteria stay healthy.
+                </p>
+              </div>
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <p class="font-bold text-pine-950 text-sm">Alarm Box &amp; Float Switches</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Tests the red light, buzzer, timer clock, and tank floats to make sure warnings trigger properly.
+                </p>
+              </div>
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <p class="font-bold text-pine-950 text-sm">Chlorine &amp; Water Clarity</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Checks chlorine levels, tests water clarity, and confirms there is no foul sewage odor.
+                </p>
+              </div>
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <p class="font-bold text-pine-950 text-sm">Sprinklers &amp; Sludge Level</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Runs the spray heads or drip zone to spot broken heads, and checks sludge depth to see if pumping is due.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Where Do My Inspection Tags and Reports Go?
+            </h2>
+            <p class="text-slate-700">
+              After each visit, your technician leaves an on-site service tag (usually inside or on your control box, or on your door) showing the date and any notes, then files the official report with Kaufman County Development Services.
+            </p>
+            <p class="text-slate-700">
+              If your property is inside the City of Terrell's own OSSF (on-site sewage facility) jurisdiction, reports are sent to the City of Terrell instead of the county office. Always ask your provider for a copy of your inspection report by email so you have your own paper trail.
+            </p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Got a Delinquent Contract Letter? How Do I Catch Up?
+            </h2>
+            <p class="text-slate-700">
+              If you received a notice from Kaufman County saying your aerobic contract is overdue or missing reports, getting back into compliance is simple and stress-free. Sign a new contract with a TCEQ-licensed provider, have them run a catch-up inspection, and submit your signed contract with the $25 county renewal fee.
+            </p>
+            <p class="text-slate-700">
+              Once the county receives your fresh contract and inspection report, your property record is updated back to active status.
+            </p>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="inspection-form"
+            defaultService="4-Month Inspection / Lapsed Contract Catch-Up"
+            heading="Schedule an Inspection or Catch-Up"
+            subheading="Need routine 4-month reporting or clearing up a county reminder letter? Send your info below."
+          />
+
+          <div class="rounded-xl bg-pine-50 border border-pine-700/20 p-5 space-y-2 text-sm">
+            <p class="font-bold text-pine-950">Related Maintenance Resources</p>
+            <ul class="space-y-2 text-pine-900">
+              <li>
+                <a href="/mandatory-maintenance-contracts/" class="underline hover:text-clay-700">
+                  Full Kaufman County lifetime contract guide &rarr;
+                </a>
+              </li>
+              <li>
+                <a href="/real-estate-septic-inspections/" class="underline hover:text-clay-700">
+                  Buying a home? Pre-closing real estate inspections &rarr;
+                </a>
+              </li>
+              <li>
+                <a href="/faq/" class="underline hover:text-clay-700">
+                  How often do aerobic tanks need pumping? &rarr;
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Need a Catch-Up Inspection or Reliable 4-Month Reporting?"
+    body="Connect with a TCEQ-licensed Kaufman County technician who leaves clear notes on-site and files every report on time."
+    buttonText="Schedule an Inspection"
+  />
+</BaseLayout>

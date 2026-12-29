@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import AlarmTable from "../components/AlarmTable.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/septic-air-pump-control-panel-repair/"),
+  buildServiceSchema({
+    name: "Septic Air Pump (Aerator) & Control Panel Repair in Kaufman County, TX",
+    description:
+      "Fast local replacement and repair for aerobic septic air pumps, torn diaphragms, stuck float switches, timers, and red-light alarm control boxes across Kaufman County, TX.",
+    path: "/septic-air-pump-control-panel-repair/",
+  }),
+];
+---
+
+<BaseLayout
+  title="Septic Air Pump & Control Panel Repair in Kaufman County, TX"
+  description="No hum from your septic aerator or a buzzing control box? Learn signs of diaphragm failure, stuck float switches, $500–$1,200 air pump costs, and $200–$500 panel repairs in Kaufman County."
+  canonicalPath="/septic-air-pump-control-panel-repair/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Aerators, Floats & Alarm Panels"
+    breadcrumbLabel="Air Pump & Control Panel Repair"
+    title="Septic Air Pump & Control Panel Repair in Kaufman County"
+    intro="Your outside air pump and gray control panel are the heart and brain of an aerobic septic system. When either stops working, you will usually hear a buzzer, see a red light, or notice an odor near your tank."
+    ctaLabel="Request Pump or Panel Service"
+  />
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Does an Aerobic Septic Air Pump (Aerator) Actually Do?
+            </h2>
+            <p class="text-slate-700">
+              An aerator is simply the air pump that sits outside near your tanks and feeds oxygen to the good bacteria breaking down household waste. It runs 24 hours a day and makes a soft, steady hum similar to a large aquarium pump.
+            </p>
+            <p class="text-slate-700">
+              If the air pump goes completely silent—or starts making a loud rattling or buzzing sound—oxygen stops reaching the tank. Within a day or two, the low-air sensor triggers your control box alarm and wastewater can start to smell.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Can a Failing Air Pump Be Rebuilt, or Does It Need Replacing?
+            </h2>
+            <p class="text-slate-700">
+              Linear diaphragm air pumps can often be saved with a simple diaphragm rebuild kit if the motor itself is still healthy, while older or water-damaged pumps usually need a full replacement. A full air pump replacement in Kaufman County typically runs $500 to $1,200 depending on the brand and your tank size.
+            </p>
+            <p class="text-slate-700">
+              Common reasons an aerator wears out early include clogged foam air filters, fire ants nesting inside the housing, or standing rainwater flooding a low concrete pad. Checking that your pump sits dry and clear of tall grass adds years to its life.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              How Do I Know If I Have a Stuck Float Switch Inside the Tank?
+            </h2>
+            <p class="text-slate-700">
+              Float switches are small sealed bobbers hanging inside your pump tank that tell the system when to spray water out and when to sound the high-water alarm. If a float gets tangled in flushable wipes, grease buildup, or a twisted cord, your alarm can stay stuck on—or your sprinklers may never turn on at all.
+            </p>
+            <p class="text-slate-700">
+              A licensed technician can test each float safely from the tank opening and swap a worn switch quickly before high water ever reaches your household drains.
+            </p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Goes Wrong Inside Aerobic Control Panels and Alarm Boxes?
+            </h2>
+            <p class="text-slate-700">
+              Control panels live outdoors in Texas heat and storms, so timers, relays, breakers, and buzzer switches eventually wear out or take a lightning surge. Most control panel repairs in Kaufman County cost $200 to $500.
+            </p>
+            <p class="text-slate-700">
+              Signs of a panel problem include a red light that will not reset even when tank levels and air pressure are normal, sprinklers suddenly spraying in the middle of the afternoon, or a breaker inside the control box that trips as soon as the spray pump tries to start.
+            </p>
+          </div>
+
+          <!-- Q5 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Should I Check Before Calling a Technician?
+            </h2>
+            <p class="text-slate-700">
+              First, press the silence button on the alarm box and check your home's main electrical breaker panel—a tripped breaker is the #1 culprit after storms. Next, step near the outside air pump and listen for its gentle hum, without opening any electrical panel covers yourself.
+            </p>
+            <p class="text-slate-700">
+              Sharing whether the air pump is humming or silent when you call helps your technician bring the exact pump or panel part needed on the first trip.
+            </p>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="pump-panel-form"
+            defaultService="Air Pump (Aerator) or Control Panel Repair"
+            heading="Get Your Aerator or Panel Checked"
+            subheading="Tell us what your light or air pump is doing and get connected with a licensed local pro."
+          />
+
+          <div class="rounded-xl bg-pine-50 border border-pine-700/20 p-5 space-y-2 text-sm">
+            <p class="font-bold text-pine-950">Related Troubleshooting Guides</p>
+            <ul class="space-y-2 text-pine-900">
+              <li>
+                <a href="/aerobic-septic-repair/" class="underline hover:text-clay-700">
+                  4-step red light &amp; buzzer emergency checklist &rarr;
+                </a>
+              </li>
+              <li>
+                <a href="/sprinkler-head-drip-line-repair/" class="underline hover:text-clay-700">
+                  Sprinklers spraying at noon or not popping up &rarr;
+                </a>
+              </li>
+              <li>
+                <a href="/mandatory-maintenance-contracts/" class="underline hover:text-clay-700">
+                  See what repairs are covered vs. extra on a contract &rarr;
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-stone-50 border-t border-stone-200 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950 mb-3">
+        Quick Alarm, Air Pump &amp; Panel Symptom Chart
+      </h2>
+      <p class="text-slate-700 mb-6 max-w-3xl">
+        Match your system's behavior below to see whether the issue is likely your breaker, aerator, float switch, or spray pump.
+      </p>
+      <AlarmTable />
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Silent Air Pump or Buzzing Control Box?"
+    body="Get fast, honest diagnosis and repair for aerators, diaphragms, float switches, and control panels anywhere in Kaufman County."
+    buttonText="Schedule Pump or Panel Repair"
+  />
+</BaseLayout>

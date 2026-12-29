@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContractTable from "../components/ContractTable.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/mandatory-maintenance-contracts/"),
+  buildServiceSchema({
+    name: "Kaufman County Mandatory Aerobic Septic Maintenance Contracts",
+    description:
+      "Annual aerobic septic maintenance contracts with 4-month TCEQ inspections and filing with Kaufman County Development Services or the City of Terrell.",
+    path: "/mandatory-maintenance-contracts/",
+  }),
+];
+---
+
+<BaseLayout
+  title="Kaufman County Aerobic Septic Maintenance Contracts"
+  description="Kaufman County requires a lifetime aerobic septic maintenance contract with a TCEQ-licensed provider. See the 30-day renewal rule, $25 fee, $200–$400 typical annual cost, and what is included."
+  canonicalPath="/mandatory-maintenance-contracts/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Kaufman County Local Requirement"
+    breadcrumbLabel="Mandatory Maintenance Contracts"
+    title="Kaufman County Aerobic Septic Maintenance Contracts Explained"
+    intro="New to Kaufman County and surprised you need an ongoing septic contract? Here is the plain-English breakdown of the lifetime rule, renewal deadlines, and what a standard plan covers."
+    ctaLabel="Start or Renew a Contract"
+  />
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Why Can't I Maintain My Own Aerobic System in Kaufman County?
+            </h2>
+            <p class="text-slate-700">
+              Even though Texas TCEQ allows homeowners in some counties to maintain their own aerobic septic system after the first two years, Kaufman County's local order requires a continuous contract with a TCEQ-licensed maintenance provider for the entire life of the system.
+            </p>
+            <p class="text-slate-700">
+              That rule applies whether your home is brand new in Forney or 20 years old outside Kaufman. Having a licensed individual inspect your system three times a year keeps untreated water off neighboring clay-soil lots and keeps your property in good standing with the county.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              When Do I Need to Renew My Maintenance Contract?
+            </h2>
+            <p class="text-slate-700">
+              Your renewal contract must be signed and filed at least 30 days before your current contract expires, along with a $25 county renewal fee. Waiting past your expiration date can trigger a county compliance reminder letter.
+            </p>
+            <p class="text-slate-700">
+              Most local providers mail or email renewal paperwork 45 to 60 days ahead of time and handle submitting the signed contract directly to Kaufman County Development Services—or to the City of Terrell if your property falls inside Terrell's own OSSF jurisdiction.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              How Much Does an Annual Aerobic Maintenance Contract Cost?
+            </h2>
+            <p class="text-slate-700">
+              Annual aerobic septic maintenance contracts in Kaufman County typically run $200 to $400 per year. That covers three scheduled inspections (one every 4 months), on-site inspection tags, and filing your reports with the county.
+            </p>
+            <p class="text-slate-700">
+              The $25 county renewal fee, buckets of calcium hypochlorite septic tablets, emergency repair trips, replacement pumps, and periodic tank pumping are usually billed separately—so always ask what is bundled before signing.
+            </p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Can I Switch Maintenance Providers If I'm Unhappy With Mine?
+            </h2>
+            <p class="text-slate-700">
+              Yes—you are free to switch to any TCEQ-licensed maintenance provider when your current contract comes up for renewal, or anytime if your old provider is unresponsive. Remember that TCEQ licenses individual providers, not just company names.
+            </p>
+            <p class="text-slate-700">
+              When you switch, your new provider will perform an initial checkup to make sure the air pump, alarm, and sprinklers are working, then file your new contract with Kaufman County Development Services (or the City of Terrell) so there is no gap in your records.
+            </p>
+          </div>
+
+          <!-- Q5 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What If I Just Bought a House or My Contract Expired?
+            </h2>
+            <p class="text-slate-700">
+              If you just closed on a home, your septic permit transferred automatically—all you need to do is file a fresh maintenance contract in your name right away. If your contract lapsed months ago, a licensed provider can do a quick catch-up inspection and submit your renewal so the county marks your file current again.
+            </p>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="contract-form"
+            defaultService="Annual Maintenance Contract (New or Renewal)"
+            heading="Start or Switch Your Contract"
+            subheading="Get matched with a TCEQ-licensed provider who handles all 4-month inspections and county filing."
+          />
+
+          <div class="rounded-xl bg-pine-50 border border-pine-700/20 p-5 space-y-2 text-sm">
+            <p class="font-bold text-pine-950">Helpful Next Reads</p>
+            <ul class="space-y-2 text-pine-900">
+              <li>
+                <a href="/aerobic-system-inspections/" class="underline hover:text-clay-700">
+                  What happens during a 4-month inspection? &rarr;
+                </a>
+              </li>
+              <li>
+                <a href="/real-estate-septic-inspections/" class="underline hover:text-clay-700">
+                  New homeowner contract transfer checklist &rarr;
+                </a>
+              </li>
+              <li>
+                <a href="/terrell-tx/" class="underline hover:text-clay-700">
+                  City of Terrell vs. Kaufman County filing rules &rarr;
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Included vs Extra Table -->
+  <section class="bg-stone-50 border-t border-stone-200 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950 mb-3">
+        What Is Included in a Standard 3x/Year Maintenance Contract vs. Extra Costs?
+      </h2>
+      <p class="text-slate-700 mb-6 max-w-3xl">
+        Knowing what is covered during routine checkups—and what costs extra—helps you compare quotes fairly and avoid surprise invoices.
+      </p>
+      <ContractTable />
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Need to Set Up or Renew Your Kaufman County Contract?"
+    body="Stay ahead of the 30-day renewal deadline with a dependable, TCEQ-licensed local provider who shows up on schedule and files every report."
+    buttonText="Request Contract Pricing"
+  />
+</BaseLayout>

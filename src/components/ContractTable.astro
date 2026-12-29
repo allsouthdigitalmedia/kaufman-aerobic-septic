@@ -1,0 +1,40 @@
+---
+import { contractComparisonRows } from "../data/tablesData";
+---
+
+<div class="overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-xs">
+  <table class="w-full text-left border-collapse min-w-[580px]">
+    <thead>
+      <tr class="bg-pine-900 text-white text-xs sm:text-sm uppercase tracking-wider">
+        <th scope="col" class="py-3.5 px-4 font-bold">Maintenance Item</th>
+        <th scope="col" class="py-3.5 px-4 font-bold">Standard Contract</th>
+        <th scope="col" class="py-3.5 px-4 font-bold">What Homeowners Should Expect</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-stone-200 text-sm text-slate-700">
+      {
+        contractComparisonRows.map((row, idx) => {
+          const isIncluded = row.included === "Included";
+          return (
+            <tr class={idx % 2 === 1 ? "bg-stone-50/70" : "bg-white"}>
+              <td class="py-3.5 px-4 font-semibold text-pine-950 align-top">{row.item}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap align-top">
+                <span
+                  class:list={[
+                    "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold",
+                    isIncluded
+                      ? "bg-pine-100 text-pine-900"
+                      : "bg-clay-100 text-clay-700",
+                  ]}
+                >
+                  {row.included}
+                </span>
+              </td>
+              <td class="py-3.5 px-4 align-top">{row.notes}</td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>

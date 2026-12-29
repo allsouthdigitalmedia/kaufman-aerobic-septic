@@ -1,0 +1,120 @@
+---
+import { siteConfig } from "../data/siteConfig";
+import { serviceLinks, cityLinks } from "../data/navigation";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-pine-950 text-stone-200 border-t border-pine-900">
+  <div class="max-w-6xl mx-auto px-4 py-12 md:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Brand & Contact -->
+      <div class="space-y-4">
+        <div>
+          <a href="/" class="font-display font-extrabold text-xl text-white tracking-tight">
+            {siteConfig.brandName}
+          </a>
+          <p class="mt-2 text-sm text-stone-300 leading-relaxed">
+            Plain-English local guidance and fast aerobic septic service across {siteConfig.serviceCounty}—including Forney, Terrell, Crandall, Kaufman, Heartland, Combine, Mabank, Kemp, Scurry, and Elmo.
+          </p>
+        </div>
+        <div class="space-y-2 text-sm">
+          <p>
+            <span class="text-stone-400 block text-xs uppercase tracking-wider">Phone</span>
+            <a href={siteConfig.phoneHref} class="text-lg font-bold text-amber-300 hover:text-amber-200">
+              {siteConfig.phoneDisplay}
+            </a>
+          </p>
+          <p>
+            <span class="text-stone-400 block text-xs uppercase tracking-wider">Email</span>
+            <a href={`mailto:${siteConfig.email}`} class="text-stone-200 hover:text-white underline decoration-stone-500">
+              {siteConfig.email}
+            </a>
+          </p>
+          <p class="text-xs text-stone-400">{siteConfig.hoursText}</p>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Aerobic Services</h2>
+        <ul class="space-y-2.5 text-sm">
+          {
+            serviceLinks.map((item) => (
+              <li>
+                <a href={item.href} class="text-stone-300 hover:text-white transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Cities -->
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Kaufman County Cities</h2>
+        <ul class="space-y-2.5 text-sm">
+          {
+            cityLinks.map((city) => (
+              <li>
+                <a href={city.href} class="text-stone-300 hover:text-white transition-colors">
+                  {city.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 text-xs text-stone-400 leading-relaxed">
+          Also serving Heartland, Combine, Mabank, Kemp, Scurry, Elmo, Talty, and rural county acreage.
+        </p>
+      </div>
+
+      <!-- Helpful Links -->
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Homeowner Resources</h2>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="/aerobic-septic-repair/#alarm-guide" class="text-stone-300 hover:text-white transition-colors">
+              Red Light &amp; Alarm Step-by-Step Guide
+            </a>
+          </li>
+          <li>
+            <a href="/mandatory-maintenance-contracts/" class="text-stone-300 hover:text-white transition-colors">
+              Kaufman County Lifetime Contract Rule
+            </a>
+          </li>
+          <li>
+            <a href="/faq/" class="text-stone-300 hover:text-white transition-colors">
+              Aerobic Septic FAQ &amp; Cost Ranges
+            </a>
+          </li>
+          <li>
+            <a href="/contact/" class="text-stone-300 hover:text-white transition-colors">
+              Request Service or a Quote
+            </a>
+          </li>
+        </ul>
+        <div class="mt-5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center w-full rounded-lg bg-clay-600 hover:bg-clay-700 text-white font-semibold text-sm px-4 py-2.5 transition-colors"
+          >
+            Request Fast Local Service
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single Clean Plain-English Disclosure -->
+    <div class="mt-10 pt-6 border-t border-pine-800 space-y-3 text-xs text-stone-400 leading-relaxed">
+      <p>
+        {siteConfig.brandName} is a local homeowner resource that connects Kaufman County residents with TCEQ-licensed independent OSSF septic providers for installations, repairs, maintenance contracts, and inspections.
+      </p>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-stone-500">
+        <p>&copy; {currentYear} {siteConfig.brandName}. All rights reserved.</p>
+        <p>Serving {siteConfig.serviceCounty}</p>
+      </div>
+    </div>
+  </div>
+</footer>

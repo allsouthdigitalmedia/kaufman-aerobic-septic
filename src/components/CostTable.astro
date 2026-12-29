@@ -1,0 +1,26 @@
+---
+import { costBreakdownRows } from "../data/tablesData";
+---
+
+<div class="overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-xs">
+  <table class="w-full text-left border-collapse min-w-[580px]">
+    <thead>
+      <tr class="bg-pine-900 text-white text-xs sm:text-sm uppercase tracking-wider">
+        <th scope="col" class="py-3.5 px-4 font-bold">Service or Part</th>
+        <th scope="col" class="py-3.5 px-4 font-bold">Typical Local Cost</th>
+        <th scope="col" class="py-3.5 px-4 font-bold">What Affects the Price</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-stone-200 text-sm text-slate-700">
+      {
+        costBreakdownRows.map((row, idx) => (
+          <tr class={idx % 2 === 1 ? "bg-stone-50/70" : "bg-white"}>
+            <td class="py-3.5 px-4 font-semibold text-pine-950 align-top">{row.service}</td>
+            <td class="py-3.5 px-4 font-bold text-clay-700 whitespace-nowrap align-top">{row.costRange}</td>
+            <td class="py-3.5 px-4 align-top">{row.details}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

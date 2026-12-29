@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import LeadForm from "../components/LeadForm.astro";
+import { siteConfig } from "../data/siteConfig";
+import { cityLinks } from "../data/navigation";
+import { buildLocalBusinessSchema } from "../data/schemas";
+
+const schemas = [buildLocalBusinessSchema("/contact/")];
+---
+
+<BaseLayout
+  title="Contact & Request Aerobic Septic Service in Kaufman County, TX"
+  description="Need fast help with a septic alarm, annual maintenance contract, 4-month inspection, or new aerobic install in Kaufman County? Call or send a quick service request online."
+  canonicalPath="/contact/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Fast Local Response"
+    breadcrumbLabel="Contact"
+    title="Request Aerobic Septic Service in Kaufman County, TX"
+    intro="Pick how urgent your issue is below—whether your red alarm light is buzzing right now or you are simply planning ahead for a contract renewal, real estate inspection, or new installation."
+    ctaLabel="Fill Out Form Below"
+  />
+
+  <section class="py-14 bg-stone-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Main Full Form -->
+        <div class="lg:col-span-7">
+          <LeadForm
+            compact={false}
+            formId="contact-page-form"
+            heading="Tell Us How We Can Help"
+            subheading="Complete the short form below and a TCEQ-licensed Kaufman County provider will get in touch quickly."
+          />
+        </div>
+
+        <!-- Direct Contact & Helpful Checklist -->
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl bg-pine-900 text-white p-6 sm:p-7 shadow-sm space-y-4">
+            <h2 class="text-xl font-extrabold text-white">Call for Faster Alarm Help</h2>
+            <p class="text-sm text-stone-200 leading-relaxed">
+              If your red light stayed on after checking your breaker panel, or you have standing water in the yard, calling is the fastest way to reach a local technician.
+            </p>
+            <div class="pt-1 space-y-2">
+              <a
+                href={siteConfig.phoneHref}
+                class="inline-flex items-center justify-center w-full gap-2 rounded-xl bg-clay-600 hover:bg-clay-700 text-white font-bold text-lg py-3.5 px-5 transition-colors"
+              >
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>{siteConfig.phoneDisplay}</span>
+              </a>
+              <p class="text-xs text-stone-300 text-center">{siteConfig.hoursText}</p>
+            </div>
+            <div class="pt-3 border-t border-pine-800 text-sm text-stone-300 space-y-1">
+              <p>
+                <strong class="text-white">Email:</strong>{" "}
+                <a href={`mailto:${siteConfig.email}`} class="underline hover:text-white">{siteConfig.email}</a>
+              </p>
+              <p><strong class="text-white">Service Area:</strong> {siteConfig.serviceCounty}</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-stone-200 p-6 space-y-3">
+            <h2 class="text-lg font-bold text-pine-950">Helpful Info to Share (If You Know It)</h2>
+            <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li>Whether your outside air pump is still humming or completely silent</li>
+              <li>Whether you already checked your main house breaker panel</li>
+              <li>Your city or community (and whether you are inside City of Terrell limits)</li>
+              <li>For home buyers: your option-period inspection deadline</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-stone-200 p-6 space-y-3">
+            <h2 class="text-lg font-bold text-pine-950">Communities Covered</h2>
+            <p class="text-sm text-slate-700">
+              Full coverage across {siteConfig.extendedCommunities.join(", ")}, and rural Kaufman County.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1 text-sm font-bold text-pine-900">
+              {
+                cityLinks.map((city) => (
+                  <a href={city.href} class="underline hover:text-clay-700">
+                    {city.label}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

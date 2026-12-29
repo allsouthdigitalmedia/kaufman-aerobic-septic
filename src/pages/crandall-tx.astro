@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContractTable from "../components/ContractTable.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/crandall-tx/"),
+  buildServiceSchema({
+    name: "Aerobic Septic Service in Crandall & Combine, TX",
+    description:
+      "Blackland clay aerobic septic installations, mandatory Kaufman County maintenance contracts, alarm repairs, and real estate septic inspections in Crandall and Combine, TX.",
+    path: "/crandall-tx/",
+    areaServed: ["Crandall, TX", "Combine, TX", "Kaufman County, TX"],
+  }),
+];
+---
+
+<BaseLayout
+  title="Aerobic Septic Service in Crandall, TX | Installs & Maintenance"
+  description="Aerobic septic installs, mandatory maintenance plans, and alarm repairs in Crandall & Combine, TX. Learn Blackland clay soil rules, 1-acre permits, and local pricing."
+  canonicalPath="/crandall-tx/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Crandall, Combine & US-175 Corridor"
+    breadcrumbLabel="Crandall, TX"
+    title="Aerobic Septic Installs, Contracts & Repair in Crandall, TX"
+    intro="Building on acreage around Crandall or Combine—or keeping an existing aerobic system compliant with Kaufman County? Here is clear, local help for Blackland Prairie clay properties."
+    ctaLabel="Request Crandall Service"
+  />
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Why Are Aerobic Systems Required on Most Crandall &amp; Combine Acreage Lots?
+            </h2>
+            <p class="text-slate-700">
+              Crandall and Combine sit right in dense Blackland Prairie clay soil that holds rainwater near the surface instead of draining quickly underground. Because old-style gravity drain fields fail in this clay, nearly every new residential build on 1-acre-plus land here uses an aerobic treatment unit (ATU) with yard spray heads or subsurface drip tubing.
+            </p>
+            <p class="text-slate-700">
+              County septic permits generally require at least 1 usable acre, a site soil test, and a designer's layout filed with Kaufman County Development Services before digging begins.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Should New Builders &amp; Home Buyers in Crandall Plan For?
+            </h2>
+            <p class="text-slate-700">
+              New aerobic septic installs in the Crandall and Combine area typically run $10,000 to $20,000, plus roughly $1,100 to $2,700 for soil testing, design, and county permits. After your initial two-year builder coverage ends, Kaufman County requires a continuous annual maintenance contract ($200–$400/year) with a TCEQ-licensed provider for the life of the system.
+            </p>
+            <p class="text-slate-700">
+              If you are buying an existing home in Crandall or Combine, remember that the septic permit transfers automatically at closing, but you must file a signed maintenance contract in your name right away—and book a pre-closing septic inspection before your option period ends.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Fast Local Help for Alarms, Sprinklers &amp; Maintenance Plans
+            </h2>
+            <p class="text-slate-700">
+              From tripped breakers and worn air pumps ($500–$1,200) to mower-damaged sprinkler heads ($50–$150) and 4-month county inspections, licensed local technicians serve Crandall, Combine, and surrounding rural roads every day.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1 text-sm font-bold">
+              <a href="/aerobic-septic-installation/" class="text-pine-900 underline hover:text-clay-700">New Install Guide &rarr;</a>
+              <a href="/mandatory-maintenance-contracts/" class="text-pine-900 underline hover:text-clay-700">Lifetime Contract Rules &rarr;</a>
+              <a href="/sprinkler-head-drip-line-repair/" class="text-pine-900 underline hover:text-clay-700">Sprinkler &amp; Drip Repair &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="crandall-form"
+            defaultCity="Crandall"
+            heading="Request Service in Crandall or Combine"
+            subheading="Planning a new aerobic install, renewing a county contract, or fixing a buzzing alarm?"
+          />
+
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-5 text-sm space-y-2">
+            <p class="font-bold text-pine-950">Nearby Kaufman County Areas</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-2 text-pine-900 font-semibold">
+              <a href="/forney-tx/" class="underline hover:text-clay-700">Forney, TX</a>
+              <a href="/kaufman-tx/" class="underline hover:text-clay-700">Kaufman, TX</a>
+              <a href="/terrell-tx/" class="underline hover:text-clay-700">Terrell, TX</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-stone-50 border-t border-stone-200 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950 mb-3">
+        What a Crandall &amp; Kaufman County Maintenance Contract Covers
+      </h2>
+      <p class="text-slate-700 mb-6 max-w-3xl">
+        Renewals must be filed 30 days before expiration with a $25 county fee. Here is what standard 3x/year visits cover vs. what usually costs extra.
+      </p>
+      <ContractTable />
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Need Aerobic Septic Service in Crandall or Combine?"
+    body="Connect with a TCEQ-licensed provider experienced with local Blackland clay installations, 4-month inspections, and fast repairs."
+    buttonText="Request Crandall Service"
+  />
+</BaseLayout>

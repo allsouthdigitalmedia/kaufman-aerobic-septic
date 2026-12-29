@@ -1,0 +1,27 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<div class:list={["rounded-2xl border border-amber-300 bg-amber-50/90", compact ? "p-5" : "p-6 sm:p-7"]}>
+  <div class="flex items-start gap-3.5">
+    <span class="shrink-0 w-9 h-9 rounded-lg bg-amber-600 text-white flex items-center justify-center mt-0.5" aria-hidden="true">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      </svg>
+    </span>
+    <div>
+      <h3 class="text-lg font-bold text-amber-950">
+        Never Use Swimming Pool Chlorine Tablets or Liquid Bleach
+      </h3>
+      <p class="mt-2 text-sm sm:text-[15px] text-amber-950/90 leading-relaxed">
+        Only put <strong>wastewater-grade calcium hypochlorite septic tablets</strong> in your chlorinator tube. Pool tablets contain chemical stabilizers that can build up toxic or explosive gas inside a closed septic tube, and both pool tablets and liquid bleach kill the helpful bacteria cleaning your wastewater.
+      </p>
+      <p class="mt-2 text-sm text-amber-900/90 leading-relaxed">
+        Look for buckets clearly labeled for aerobic septic systems (usually sold at local feed stores, hardware stores, or through your maintenance provider).
+      </p>
+    </div>
+  </div>
+</div>

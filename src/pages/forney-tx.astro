@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import AlarmQuickSteps from "../components/AlarmQuickSteps.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/forney-tx/"),
+  buildServiceSchema({
+    name: "Aerobic Septic Service in Forney & Heartland, TX",
+    description:
+      "Local aerobic septic alarm repairs, mandatory Kaufman County maintenance contracts, 4-month TCEQ inspections, and real estate inspections in Forney and Heartland, TX.",
+    path: "/forney-tx/",
+    areaServed: ["Forney, TX", "Heartland, TX", "Talty, TX", "Kaufman County, TX"],
+  }),
+];
+---
+
+<BaseLayout
+  title="Aerobic Septic Service in Forney, TX | Repair & Contracts"
+  description="Fast aerobic septic help in Forney & Heartland, TX. Emergency red-light alarm repairs, new-to-septic contract setups, 4-month inspections, and pre-closing checks for Kaufman County lots."
+  canonicalPath="/forney-tx/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Forney, Heartland & Talty, TX"
+    breadcrumbLabel="Forney, TX"
+    title="Aerobic Septic Repair, Contracts & Inspections in Forney, TX"
+    intro="Forney and Heartland are some of the fastest-growing communities in Texas—and thousands of families moving out from Dallas own an aerobic septic system for the very first time. Here is simple, local help for your home."
+    ctaLabel="Request Forney Service"
+  />
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Why Do So Many Acreage &amp; Exurban Homes Around Forney Have Aerobic Septic?
+            </h2>
+            <p class="text-slate-700">
+              While neighborhoods right inside central Forney have city sewer, the sprawling 1-acre-plus lots around outer Forney, Heartland, Talty, and FM 740 / FM 548 sit on thick Blackland Prairie clay soil that cannot drain a regular septic field. That is why almost every newer home on acreage here uses an aerobic treatment unit (ATU) with lawn sprinklers or drip lines.
+            </p>
+            <p class="text-slate-700">
+              Because clay holds water after spring thunderstorms, keeping your air pump healthy, your sprinklers clear, and your maintenance contract active makes all the difference in keeping your yard dry and odor-free.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Just Moved to Forney? What Septic Rules Do I Need to Follow?
+            </h2>
+            <p class="text-slate-700">
+              If your Forney home is on an aerobic system, Kaufman County's local order requires you to keep a continuous maintenance contract with a TCEQ-licensed maintenance provider for the life of the system—there is no DIY homeowner opt-out after two years here.
+            </p>
+            <p class="text-slate-700">
+              When you buy a house in Forney, the septic permit transfers automatically at closing, but you must file a signed maintenance contract in your own name right away. Renewals run about $200 to $400 per year and must be filed 30 days before expiration with a $25 county renewal fee.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Red Light Going Off at Your Forney Home? Start With These 4 Steps
+            </h2>
+            <p class="text-slate-700">
+              Fast-moving storms along Highway 80 frequently trip septic breakers or briefly fill pump tanks. Check these four steps before panicking—then call if the red light stays on.
+            </p>
+            <AlarmQuickSteps />
+          </div>
+
+          <!-- Q4 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Aerobic Services Are Most Common Around Forney &amp; Heartland?
+            </h2>
+            <p class="text-slate-700">
+              Homeowners around Forney call most often for first-time maintenance contract setups after closing, emergency red-light alarm visits, mower-damaged sprinkler heads ($50–$150), daytime timer resets after power flickers, and pre-closing real estate inspections.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1 text-sm font-bold">
+              <a href="/mandatory-maintenance-contracts/" class="text-pine-900 underline hover:text-clay-700">Maintenance Contracts &rarr;</a>
+              <a href="/aerobic-septic-repair/" class="text-pine-900 underline hover:text-clay-700">Alarm &amp; Repair Guide &rarr;</a>
+              <a href="/real-estate-septic-inspections/" class="text-pine-900 underline hover:text-clay-700">Home Buyer Inspections &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="forney-form"
+            defaultCity="Forney"
+            heading="Request Service in Forney or Heartland"
+            subheading="Alarm going off, setting up a contract after closing, or need a broken sprinkler head fixed? Send your info."
+          />
+
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-5 text-sm space-y-2">
+            <p class="font-bold text-pine-950">Nearby Kaufman County Areas</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-2 text-pine-900 font-semibold">
+              <a href="/terrell-tx/" class="underline hover:text-clay-700">Terrell, TX</a>
+              <a href="/crandall-tx/" class="underline hover:text-clay-700">Crandall, TX</a>
+              <a href="/kaufman-tx/" class="underline hover:text-clay-700">Kaufman, TX</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Need Friendly, Plain-English Septic Help in Forney?"
+    body="Get connected with a TCEQ-licensed provider who serves Forney, Heartland, and Talty every day."
+    buttonText="Request Forney Service"
+  />
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ChlorineSafetyBox from "../components/ChlorineSafetyBox.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/kaufman-tx/"),
+  buildServiceSchema({
+    name: "Aerobic Septic Service in Kaufman, Scurry, Kemp & Mabank, TX",
+    description:
+      "Aerobic septic replacements, mandatory Kaufman County maintenance contracts, 4-month TCEQ inspections, and urgent alarm repairs in Kaufman, Scurry, Kemp, and Mabank, TX.",
+    path: "/kaufman-tx/",
+    areaServed: ["Kaufman, TX", "Scurry, TX", "Kemp, TX", "Mabank, TX", "Kaufman County, TX"],
+  }),
+];
+---
+
+<BaseLayout
+  title="Aerobic Septic Service in Kaufman, TX | Contracts, Repairs & Installs"
+  description="Trusted aerobic septic service in Kaufman, Scurry, Kemp, and Mabank, TX. System replacements, lifetime county maintenance contracts, 4-month inspections, and fast red-light repairs."
+  canonicalPath="/kaufman-tx/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Kaufman, Scurry, Kemp & Mabank, TX"
+    breadcrumbLabel="Kaufman, TX"
+    title="Aerobic Septic Repair, Contracts & Replacements in Kaufman, TX"
+    intro="Serving rural acreage and residential lots around the county seat of Kaufman—plus Scurry, Kemp, and Mabank—with straight-talking septic care, reliable 4-month inspections, and full system replacements."
+    ctaLabel="Request Kaufman Service"
+  />
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              How Do Kaufman County Septic Rules Work Around Kaufman, Scurry, and Kemp?
+            </h2>
+            <p class="text-slate-700">
+              Properties throughout Kaufman, Scurry, Kemp, and Mabank file permits, maintenance contracts, and 4-month inspection reports directly with Kaufman County Development Services right here in Kaufman.
+            </p>
+            <p class="text-slate-700">
+              Under Kaufman County's local order, every aerobic septic system must stay under a continuous maintenance contract with a TCEQ-licensed maintenance provider for the life of the system. Renewals are due 30 days before expiration with a $25 county renewal fee, and typical annual plans run $200 to $400 per year.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Replacing an Older Failing Septic System on Rural Kaufman Property?
+            </h2>
+            <p class="text-slate-700">
+              Many older country homes around Kaufman, Scurry, and Kemp still have aging gravity septic fields that eventually stop draining in local clay soil. Replacing a failing conventional field usually means upgrading to a modern aerobic treatment unit (ATU) with yard spray heads or subsurface drip lines.
+            </p>
+            <p class="text-slate-700">
+              Expect a replacement aerobic install to cost roughly $10,000 to $20,000 plus $1,100 to $2,700 for soil testing, design, and county permits, with at least 1 usable acre generally required for county permitting.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Keeping Rural Systems Running Smoothly Year-Round
+            </h2>
+            <p class="text-slate-700">
+              Between 4-month inspections, homeowners can prevent most surprise alarm calls by keeping tall pasture grass trimmed around air pumps and sprinkler heads, pumping tanks every 3 to 5 years ($400–$750) when sludge builds up, and using only proper septic chlorine tablets.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1 text-sm font-bold">
+              <a href="/aerobic-system-inspections/" class="text-pine-900 underline hover:text-clay-700">4-Month Inspections &rarr;</a>
+              <a href="/aerobic-septic-repair/" class="text-pine-900 underline hover:text-clay-700">Red-Light Alarm Guide &rarr;</a>
+              <a href="/aerobic-septic-installation/" class="text-pine-900 underline hover:text-clay-700">System Replacements &rarr;</a>
+            </div>
+          </div>
+
+          <ChlorineSafetyBox compact={true} />
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="kaufman-form"
+            defaultCity="Kaufman"
+            heading="Request Service Around Kaufman"
+            subheading="Serving Kaufman, Scurry, Kemp, Mabank, and surrounding rural county roads."
+          />
+
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-5 text-sm space-y-2">
+            <p class="font-bold text-pine-950">Nearby Kaufman County Areas</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-2 text-pine-900 font-semibold">
+              <a href="/crandall-tx/" class="underline hover:text-clay-700">Crandall, TX</a>
+              <a href="/terrell-tx/" class="underline hover:text-clay-700">Terrell, TX</a>
+              <a href="/forney-tx/" class="underline hover:text-clay-700">Forney, TX</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Need Dependable Aerobic Septic Help in Kaufman, Scurry, or Kemp?"
+    body="Get fast alarm repairs, reliable 4-month TCEQ inspections, or an honest quote on replacing an older septic system."
+    buttonText="Request Kaufman Service"
+  />
+</BaseLayout>

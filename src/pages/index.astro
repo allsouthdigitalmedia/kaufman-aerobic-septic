@@ -1,0 +1,352 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LeadForm from "../components/LeadForm.astro";
+import AlarmQuickSteps from "../components/AlarmQuickSteps.astro";
+import AlarmTable from "../components/AlarmTable.astro";
+import CostTable from "../components/CostTable.astro";
+import ContractTable from "../components/ContractTable.astro";
+import ChlorineSafetyBox from "../components/ChlorineSafetyBox.astro";
+import FaqList from "../components/FaqList.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { siteConfig } from "../data/siteConfig";
+import { homepageFaqs } from "../data/faqData";
+import { serviceLinks, cityLinks } from "../data/navigation";
+import { buildLocalBusinessSchema, buildServiceSchema, buildFaqSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/"),
+  buildServiceSchema({
+    name: "Aerobic Septic Installation, Repair & Maintenance in Kaufman County, TX",
+    description:
+      "Full-service aerobic septic help across Kaufman County including emergency red-light alarm repairs, mandatory lifetime maintenance contracts, 4-month TCEQ inspections, new installations, and real estate septic inspections.",
+    path: "/",
+  }),
+  buildFaqSchema(homepageFaqs),
+];
+---
+
+<BaseLayout
+  title="Kaufman County Aerobic Septic | Repair, Contracts & Installations"
+  description="Plain-English aerobic septic help for Kaufman County, TX. Fast alarm repairs, mandatory lifetime maintenance contracts, 4-month TCEQ inspections, and installs in Forney, Terrell, Crandall, and Kaufman."
+  canonicalPath="/"
+  schemas={schemas}
+>
+  <!-- Hero Section -->
+  <section class="bg-pine-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,98,46,0.22),transparent_55%)] pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 py-12 md:py-16 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-7 pt-1">
+          <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300 bg-pine-950/60 border border-pine-700/60 rounded-full px-3.5 py-1.5 mb-5">
+            <span>Kaufman County, TX · Forney · Terrell · Crandall · Kaufman</span>
+          </p>
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white leading-[1.14]">
+            Aerobic Septic Help Made Simple for Kaufman County Homeowners
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-stone-200 leading-relaxed max-w-2xl">
+            Whether your septic alarm buzzer just went off, you need a county-approved maintenance contract, or you just moved out from the city onto your first acre, we make aerobic septic easy to understand and fix.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href={siteConfig.phoneHref}
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-clay-600 hover:bg-clay-700 text-white font-bold text-base px-6 py-3.5 shadow-sm transition-colors"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call {siteConfig.phoneDisplay}</span>
+            </a>
+            <a
+              href="#alarm-guide"
+              class="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-base px-5 py-3.5 transition-colors"
+            >
+              Red Light Going Off? Check 4 Steps
+            </a>
+          </div>
+
+          <!-- Local Trust Highlights -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="rounded-xl bg-pine-950/60 border border-pine-800 p-4">
+              <p class="font-display font-bold text-amber-300 text-sm">TCEQ-Licensed Pros</p>
+              <p class="mt-1 text-xs text-stone-300 leading-relaxed">
+                Every 4-month inspection is tagged on-site and filed with Kaufman County or the City of Terrell.
+              </p>
+            </div>
+            <div class="rounded-xl bg-pine-950/60 border border-pine-800 p-4">
+              <p class="font-display font-bold text-amber-300 text-sm">Built for Clay Soil</p>
+              <p class="mt-1 text-xs text-stone-300 leading-relaxed">
+                Local experience with Blackland Prairie clay, spray heads, drip lines, and 1-acre county permit rules.
+              </p>
+            </div>
+            <div class="rounded-xl bg-pine-950/60 border border-pine-800 p-4">
+              <p class="font-display font-bold text-amber-300 text-sm">Clear Local Pricing</p>
+              <p class="mt-1 text-xs text-stone-300 leading-relaxed">
+                Honest cost ballparks up front—no scare tactics, mystery fees, or confusing state jargon.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Form -->
+        <div class="lg:col-span-5" id="quote-form">
+          <LeadForm
+            compact={true}
+            formId="home-hero-form"
+            heading="Request Fast Septic Help or a Quote"
+            subheading="Pick your urgency below. Serving Forney, Terrell, Crandall, Kaufman & nearby towns."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Urgent Red Light / Alarm Quick Guide -->
+  <section id="alarm-guide" class="bg-stone-50 border-b border-stone-200 py-14 md:py-18">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-clay-700 mb-2">Emergency Homeowner Guide</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+          What Should I Do When My Aerobic Septic Alarm Goes Off?
+        </h2>
+        <p class="mt-3 text-base text-slate-700">
+          Take a breath—a buzzing septic alarm rarely means sewage is about to back up into your house right this second. Start by pressing the silence button, checking your home's breaker panel, and cutting back on heavy water use for 10 to 15 hours before calling for service.
+        </p>
+      </div>
+
+      <AlarmQuickSteps />
+
+      <div class="mt-10">
+        <h3 class="text-xl sm:text-2xl font-bold text-pine-950 mb-2">
+          Why Is My Septic Alarm Going Off?
+        </h3>
+        <p class="text-sm sm:text-base text-slate-700 mb-5 max-w-3xl">
+          Most alarms in Kaufman County come down to a tripped electrical breaker, extra water after a big storm, a tired air pump, or a stuck float switch. Match what you see below to figure out your next move.
+        </p>
+        <AlarmTable />
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-pine-50 border border-pine-700/20 px-5 py-4">
+        <p class="text-sm sm:text-base font-medium text-pine-950">
+          Still seeing a red light after checking your breaker? See our full troubleshooting guide or schedule a same-day check.
+        </p>
+        <a
+          href="/aerobic-septic-repair/"
+          class="inline-flex items-center font-bold text-sm text-clay-700 hover:text-clay-600 underline shrink-0"
+        >
+          Read full alarm repair guide &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Aerobic Septic + Mandatory Kaufman County Rule -->
+  <section class="py-14 md:py-18 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- Why Aerobic Systems Are Everywhere Here -->
+        <div class="space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+            Why Do Most Homes in Kaufman County Use Aerobic Septic Systems?
+          </h2>
+          <p class="text-slate-700">
+            Kaufman County sits on thick Blackland Prairie clay soil that drains far too slowly for old-school gravity septic drain fields. Because rainwater and wastewater sit on top of clay instead of soaking down quickly, most new and replacement systems here are aerobic treatment units (ATUs) that spray treated water onto the lawn or run it through shallow drip lines.
+          </p>
+          <p class="text-slate-700">
+            An aerobic system works like a tiny water-treatment plant in your backyard. An aerator—which is simply an outside air pump—pushes oxygen into the tank so helpful bacteria break down waste much faster and cleaner than a standard septic tank.
+          </p>
+          <p class="text-slate-700">
+            If you are planning to build on rural land or replace an older system, Kaufman County permits also generally require at least 1 usable acre for a residential aerobic system.
+          </p>
+          <div class="pt-1">
+            <a
+              href="/aerobic-septic-installation/"
+              class="inline-flex items-center font-bold text-clay-700 hover:text-clay-600 underline"
+            >
+              Learn how Kaufman County aerobic installs and permits work &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- The Big Kaufman County Rule -->
+        <div class="rounded-2xl bg-pine-50 border border-pine-700/20 p-6 sm:p-8 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+            Do I Have to Keep a Maintenance Contract in Kaufman County?
+          </h2>
+          <p class="text-slate-800">
+            Yes—Kaufman County's local order requires a continuous maintenance contract with a TCEQ-licensed maintenance provider for the entire life of your aerobic system. Even though Texas allows homeowners in some other counties to maintain their own system after two years, that homeowner option does not apply in Kaufman County.
+          </p>
+          <p class="text-slate-700">
+            Your system must be inspected every 4 months (3 visits a year) by an individual licensed by TCEQ, the Texas environmental agency. After each checkup, the technician leaves a tag on your panel or tank and sends the report straight to Kaufman County Development Services—or to the City of Terrell if your home sits inside Terrell's own septic jurisdiction.
+          </p>
+          <p class="text-slate-700">
+            When your annual contract is coming up for renewal, it must be filed at least 30 days before it expires along with a $25 county renewal fee.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-4">
+            <a
+              href="/mandatory-maintenance-contracts/"
+              class="inline-flex items-center font-bold text-pine-900 hover:text-clay-700 underline"
+            >
+              See lifetime contract rules &rarr;
+            </a>
+            <a
+              href="/aerobic-system-inspections/"
+              class="inline-flex items-center font-bold text-pine-900 hover:text-clay-700 underline"
+            >
+              How 4-month inspections work &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chlorine Safety Callout -->
+      <div class="mt-10">
+        <ChlorineSafetyBox />
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services Grid -->
+  <section class="bg-stone-50 border-y border-stone-200 py-14 md:py-18">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-3xl mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+          What Aerobic Septic Services Are Available Across Kaufman County?
+        </h2>
+        <p class="mt-3 text-slate-700">
+          From midnight red-light alarms to brand-new rural installations and pre-closing home buyer inspections, you can get plain-English help for every part of your system.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {
+          serviceLinks.map((service) => (
+            <a
+              href={service.href}
+              class="group rounded-xl border border-stone-200 bg-white p-6 shadow-2xs hover:border-pine-700/40 hover:shadow-md transition-all flex flex-col justify-between"
+            >
+              <div>
+                <h3 class="text-lg font-bold text-pine-950 group-hover:text-clay-700 transition-colors">
+                  {service.label}
+                </h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">{service.description}</p>
+              </div>
+              <span class="mt-4 inline-flex items-center text-sm font-bold text-pine-900 group-hover:text-clay-600">
+                Learn more &rarr;
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Cost Ranges & Maintenance Contract Comparison -->
+  <section class="py-14 md:py-18 bg-white">
+    <div class="max-w-6xl mx-auto px-4 space-y-14">
+      <div>
+        <div class="max-w-3xl mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+            How Much Does Aerobic Septic Service Cost in Kaufman County?
+          </h2>
+          <p class="mt-3 text-slate-700">
+            Most homeowners want honest ballpark numbers before picking up the phone. Below are realistic local price ranges across Forney, Terrell, Crandall, and Kaufman so you know what to budget.
+          </p>
+        </div>
+        <CostTable />
+      </div>
+
+      <div>
+        <div class="max-w-3xl mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+            What Does a Standard 3x/Year Maintenance Contract Cover?
+          </h2>
+          <p class="mt-3 text-slate-700">
+            A standard annual contract covers your three required TCEQ inspections, on-site tagging, and county paperwork—while replacement parts, emergency calls, chlorine tablets, and tank pumping usually cost extra. Here is the clear side-by-side breakdown.
+          </p>
+        </div>
+        <ContractTable />
+      </div>
+    </div>
+  </section>
+
+  <!-- Home Buyers & Local Cities -->
+  <section class="bg-stone-50 border-t border-stone-200 py-14 md:py-18">
+    <div class="max-w-6xl mx-auto px-4">
+      <!-- Home Buyers Strip -->
+      <div class="rounded-2xl bg-white border border-stone-200 p-6 sm:p-8 shadow-xs mb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Buying a House With Aerobic Septic in Forney, Terrell, or Crandall?
+            </h2>
+            <p class="mt-3 text-slate-700">
+              Your home's septic permit transfers automatically at closing, but you must sign and file a maintenance contract in your own name right away. Getting a dedicated pre-closing aerobic inspection before your option period ends also protects you from surprise $1,000+ air pump, spray pump, or control panel repairs.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <a
+              href="/real-estate-septic-inspections/"
+              class="inline-flex items-center justify-center rounded-xl bg-pine-900 hover:bg-pine-800 text-white font-bold text-sm sm:text-base px-6 py-3.5 transition-colors"
+            >
+              Read Home Buyer Checklist &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cities Served -->
+      <div class="max-w-3xl mb-7">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+          Which Kaufman County Cities Do We Cover?
+        </h2>
+        <p class="mt-3 text-slate-700">
+          Licensed aerobic technicians serve every corner of Kaufman County—from fast-growing neighborhoods in Forney and Heartland to rural acreage around Terrell, Crandall, Combine, Kaufman, Mabank, Kemp, Scurry, and Elmo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {
+          cityLinks.map((city) => (
+            <a
+              href={city.href}
+              class="rounded-xl border border-stone-200 bg-white p-5 hover:border-clay-600/50 hover:shadow-sm transition-all"
+            >
+              <h3 class="text-lg font-bold text-pine-950">{city.label}</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{city.description}</p>
+              <span class="mt-3 inline-block text-sm font-bold text-clay-700">View local info &rarr;</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Synced Homepage FAQs -->
+  <section class="py-14 md:py-18 bg-white border-t border-stone-200">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+          Common Aerobic Septic Questions in Kaufman County
+        </h2>
+        <p class="mt-2 text-slate-700">
+          Straight answers to the questions local homeowners ask most often.
+        </p>
+      </div>
+
+      <FaqList faqs={homepageFaqs} openFirst={true} />
+
+      <div class="mt-6 text-center">
+        <a
+          href="/faq/"
+          class="inline-flex items-center font-bold text-pine-900 hover:text-clay-700 underline"
+        >
+          View all 14 homeowner questions &amp; answers &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCtaBanner />
+</BaseLayout>

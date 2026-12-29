@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import FaqList from "../components/FaqList.astro";
+import AlarmTable from "../components/AlarmTable.astro";
+import CostTable from "../components/CostTable.astro";
+import ContractTable from "../components/ContractTable.astro";
+import ChlorineSafetyBox from "../components/ChlorineSafetyBox.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { allFaqs } from "../data/faqData";
+import { buildLocalBusinessSchema, buildFaqSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/faq/"),
+  buildFaqSchema(allFaqs),
+];
+---
+
+<BaseLayout
+  title="Kaufman County Aerobic Septic FAQ | Rules, Alarms & Costs"
+  description="Plain-English answers to the most common Kaufman County aerobic septic questions: red alarm lights, lifetime maintenance contracts, septic vs. pool chlorine, costs, pumping, and odors."
+  canonicalPath="/faq/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Plain-English Homeowner Answers"
+    breadcrumbLabel="FAQ"
+    title="Kaufman County Aerobic Septic FAQ"
+    intro="New to owning an aerobic septic system—or trying to make sense of a county renewal letter or flashing red light? Every answer below is written in plain English without confusing legal jargon."
+    ctaLabel="Ask a Question or Request Service"
+  />
+
+  <!-- Full FAQ List (100% synced word-for-word with FAQPage JSON-LD) -->
+  <section class="py-14 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+          What Do Kaufman County Homeowners Ask Most About Aerobic Septic?
+        </h2>
+        <p class="mt-2 text-slate-700">
+          Click any question below to read the full answer—covering red-light alarms, Kaufman County's lifetime maintenance rule, chlorine safety, realistic local costs, pumping, and home buying.
+        </p>
+      </div>
+
+      <FaqList faqs={allFaqs} openFirst={true} />
+
+      <div class="mt-10">
+        <ChlorineSafetyBox />
+      </div>
+    </div>
+  </section>
+
+  <!-- Scannable Reference Tables -->
+  <section class="py-14 bg-stone-50 border-t border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 space-y-14">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950 mb-2">
+          Why Is My Septic Alarm Going Off?
+        </h2>
+        <p class="text-slate-700 mb-5 max-w-3xl">
+          Match your system's symptom to see the likely cause, what to check safely first, and the typical repair.
+        </p>
+        <AlarmTable />
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950 mb-2">
+          How Much Does Aerobic Septic Service Cost in Kaufman County?
+        </h2>
+        <p class="text-slate-700 mb-5 max-w-3xl">
+          Realistic local cost ballparks for installs, contracts, pumps, panels, spray heads, and pumping.
+        </p>
+        <CostTable />
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950 mb-2">
+          What Is Included in a Standard Maintenance Contract vs. Extra?
+        </h2>
+        <p class="text-slate-700 mb-5 max-w-3xl">
+          Know what your annual 3x/year plan covers and which items are normally billed separately.
+        </p>
+        <ContractTable />
+      </div>
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Still Have a Question About Your Aerobic System?"
+    body="Reach out by phone or quick online form and get connected with a friendly, TCEQ-licensed local provider in Kaufman County."
+    buttonText="Contact Us Online"
+  />
+</BaseLayout>

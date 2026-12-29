@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CostTable from "../components/CostTable.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/terrell-tx/"),
+  buildServiceSchema({
+    name: "Aerobic Septic Service in Terrell & East Kaufman County, TX",
+    description:
+      "Aerobic septic repairs, installations, 4-month inspections, and maintenance contracts in Terrell and Elmo, TX—covering both City of Terrell OSSF and Kaufman County Development Services.",
+    path: "/terrell-tx/",
+    areaServed: ["Terrell, TX", "Elmo, TX", "Kaufman County, TX"],
+  }),
+];
+---
+
+<BaseLayout
+  title="Aerobic Septic Service in Terrell, TX | Repair, Contracts & Installs"
+  description="Local aerobic septic repair, new installations, and maintenance contracts in Terrell & Elmo, TX. Clear guidance on City of Terrell OSSF vs. Kaufman County filing rules and local costs."
+  canonicalPath="/terrell-tx/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Terrell, Elmo & East Kaufman County"
+    breadcrumbLabel="Terrell, TX"
+    title="Aerobic Septic Repair, Contracts & Installs in Terrell, TX"
+    intro="Whether your property sits inside the City of Terrell's own septic jurisdiction or out on rural East Kaufman acreage near Elmo, we make permits, 4-month inspections, and fast repairs straightforward."
+    ctaLabel="Request Terrell Service"
+  />
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Where Do Terrell Aerobic Septic Permits and Inspection Reports Get Filed?
+            </h2>
+            <p class="text-slate-700">
+              Unlike most other towns in the county, the City of Terrell runs its own local OSSF (on-site sewage facility) program for properties inside Terrell's jurisdiction, while rural Terrell-address homes outside that line report to Kaufman County Development Services.
+            </p>
+            <p class="text-slate-700">
+              Working with a TCEQ-licensed local provider who knows both offices keeps your 4-month inspection tags, new installation permits, and annual contract renewals routed to the right desk the first time.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Repairs and Upgrades Are Most Common Around Terrell &amp; Elmo?
+            </h2>
+            <p class="text-slate-700">
+              East Kaufman properties around Terrell, Elmo, and Highway 80 include both brand-new rural builds and older aerobic systems that have been running for 10 to 20 years. Common calls include worn-out air pumps ($500–$1,200), lightning-damaged control panels ($200–$500), broken spray heads ($50–$150), and replacing older gravity septic tanks that have failed in local clay soil.
+            </p>
+            <p class="text-slate-700">
+              If your red alarm light comes on after a storm, press silence, check your home's main electrical breaker panel first, and hold off on laundry for 10 to 15 hours before calling a technician.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Installing a New Aerobic System Near Terrell?
+            </h2>
+            <p class="text-slate-700">
+              New residential aerobic installations around Terrell generally require at least 1 usable acre for county permitting, plus a site soil evaluation and engineered layout built for heavy clay soil. Plan for roughly $10,000 to $20,000 for the installation and $1,100 to $2,700 for soil testing, design, and permits.
+            </p>
+            <p class="text-slate-700">
+              Once installed, plan to keep an ongoing annual maintenance contract ($200–$400/year) active with a TCEQ-licensed provider, renewing 30 days ahead of expiration.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1 text-sm font-bold">
+              <a href="/aerobic-septic-installation/" class="text-pine-900 underline hover:text-clay-700">Installation Guide &rarr;</a>
+              <a href="/septic-air-pump-control-panel-repair/" class="text-pine-900 underline hover:text-clay-700">Air Pump &amp; Panel Repair &rarr;</a>
+              <a href="/aerobic-system-inspections/" class="text-pine-900 underline hover:text-clay-700">4-Month Inspections &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="terrell-form"
+            defaultCity="Terrell"
+            heading="Request Service in Terrell or Elmo"
+            subheading="Need an urgent repair, City of Terrell / county contract filing, or a new install quote?"
+          />
+
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-5 text-sm space-y-2">
+            <p class="font-bold text-pine-950">Nearby Kaufman County Areas</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-2 text-pine-900 font-semibold">
+              <a href="/forney-tx/" class="underline hover:text-clay-700">Forney, TX</a>
+              <a href="/kaufman-tx/" class="underline hover:text-clay-700">Kaufman, TX</a>
+              <a href="/crandall-tx/" class="underline hover:text-clay-700">Crandall, TX</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-stone-50 border-t border-stone-200 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950 mb-3">
+        Typical Terrell &amp; Kaufman County Aerobic Septic Cost Ranges
+      </h2>
+      <p class="text-slate-700 mb-6 max-w-3xl">
+        Realistic local price ranges for new installs, annual contracts, and common component repairs.
+      </p>
+      <CostTable />
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Need a Licensed Aerobic Septic Tech in Terrell or Elmo?"
+    body="Whether you are inside City of Terrell OSSF limits or out on rural county acreage, get dependable local service."
+    buttonText="Request Terrell Service"
+  />
+</BaseLayout>

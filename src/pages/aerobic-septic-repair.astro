@@ -1,0 +1,149 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import AlarmQuickSteps from "../components/AlarmQuickSteps.astro";
+import AlarmTable from "../components/AlarmTable.astro";
+import ChlorineSafetyBox from "../components/ChlorineSafetyBox.astro";
+import LeadForm from "../components/LeadForm.astro";
+import ServiceCtaBanner from "../components/ServiceCtaBanner.astro";
+import { buildLocalBusinessSchema, buildServiceSchema } from "../data/schemas";
+
+const schemas = [
+  buildLocalBusinessSchema("/aerobic-septic-repair/"),
+  buildServiceSchema({
+    name: "Emergency Aerobic Septic Repair & Alarm Troubleshooting in Kaufman County, TX",
+    description:
+      "Fast local aerobic septic repair for red alarm lights, buzzing control boxes, failed air pumps, stuck float switches, and broken spray pumps across Kaufman County, TX.",
+    path: "/aerobic-septic-repair/",
+  }),
+];
+---
+
+<BaseLayout
+  title="Aerobic Septic Alarm Going Off? Fast Repair in Kaufman County"
+  description="Red light or buzzer on your aerobic septic box in Kaufman County? Follow 4 calm steps to check your breaker and water use, see repair cost ranges, and request fast local service."
+  canonicalPath="/aerobic-septic-repair/"
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow="Fast Local Troubleshooting & Repairs"
+    breadcrumbLabel="Aerobic Septic Repair & Alarm Help"
+    title="Aerobic Septic Alarm Going Off in Kaufman County? Start Here"
+    intro="A flashing red light and loud buzzer can rattle any homeowner—especially if you are new to septic. Follow four simple checks first, then call a licensed local tech if the warning stays on."
+    ctaLabel="Request Urgent Repair"
+  />
+
+  <section id="alarm-guide" class="py-14 bg-stone-50 border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-3xl mb-7">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+          What Are the 4 Steps to Take Right Now When Your Septic Alarm Sounds?
+        </h2>
+        <p class="mt-3 text-slate-700">
+          Press the silence button on the alarm panel, check your home's main electrical breaker first, pause laundry and dishwashers for 10 to 15 hours, and call for service if the red light does not clear. Most alarms are electrical or high-water warnings—not an instant emergency inside your house.
+        </p>
+      </div>
+
+      <AlarmQuickSteps />
+    </div>
+  </section>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-10">
+          <!-- Q1 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              Can I Still Flush Toilets and Take Showers While the Red Light Is On?
+            </h2>
+            <p class="text-slate-700">
+              Yes, for light everyday use—you can still flush toilets and wash hands, just cut back on big water loads until the light goes out. Skip back-to-back laundry, long baths, and running the dishwasher so you do not overfill the pump tank while it is trying to catch up.
+            </p>
+            <p class="text-slate-700">
+              Think of the red light like a check-engine light with extra reserve space still left in the tank. Acting calmly and cutting heavy water use buys plenty of time to get a technician out.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              What Usually Causes Aerobic Septic Alarms in Kaufman County?
+            </h2>
+            <p class="text-slate-700">
+              Outside of a tripped house breaker, the four most common culprits are a worn-out air pump (aerator), a stuck or tangled float switch inside the tank, a failing effluent spray pump, or a clogged spray head keeping water from leaving the tank.
+            </p>
+            <p class="text-slate-700">
+              Storm surges and summer heat in North Texas are also tough on control panel relays and timers. Because a septic alarm box checks both air pressure and high water levels, one red light can mean two very different things—which is why listening for a soft hum from your outside air pump is a great first clue.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950">
+              How Much Do Common Aerobic Septic Repairs Cost?
+            </h2>
+            <p class="text-slate-700">
+              Most common repairs are straightforward and done in a single visit. Spray head replacements usually run $50 to $150, control panel repairs run $200 to $500, and air pump (aerator) replacements typically cost $500 to $1,200 depending on the brand and tank size.
+            </p>
+            <p class="text-slate-700">
+              If your tank itself is overfull with built-up solids, your technician may also coordinate a local septic pumper (usually $400 to $750) before swapping submerged pumps or float switches.
+            </p>
+          </div>
+
+          <ChlorineSafetyBox compact={true} />
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <LeadForm
+            compact={true}
+            formId="repair-form"
+            defaultService="Alarm Going Off / Urgent Repair"
+            heading="Need a Tech to Check Your Alarm?"
+            subheading="Leave your number and city. We will connect you with a licensed local repair technician."
+          />
+
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-5 space-y-2 text-sm">
+            <p class="font-bold text-pine-950">Looking for a Specific Repair?</p>
+            <ul class="space-y-2 text-pine-900">
+              <li>
+                <a href="/septic-air-pump-control-panel-repair/" class="underline hover:text-clay-700">
+                  Air pump (aerator), float switch &amp; control panel repairs &rarr;
+                </a>
+              </li>
+              <li>
+                <a href="/sprinkler-head-drip-line-repair/" class="underline hover:text-clay-700">
+                  Broken sprinkler heads, soggy yards &amp; daytime spray timers &rarr;
+                </a>
+              </li>
+              <li>
+                <a href="/aerobic-system-inspections/" class="underline hover:text-clay-700">
+                  Schedule a 4-month inspection or lapsed contract catch-up &rarr;
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Troubleshooting Table -->
+  <section class="bg-stone-50 border-t border-stone-200 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-pine-950 mb-3">
+        Why Is My Septic Alarm Going Off? Quick Symptom Chart
+      </h2>
+      <p class="text-slate-700 mb-6 max-w-3xl">
+        Use this chart to narrow down what is happening before you call so your technician brings the right replacement parts on the first trip.
+      </p>
+      <AlarmTable />
+    </div>
+  </section>
+
+  <ServiceCtaBanner
+    heading="Alarm Still Lit After Checking Your Breaker?"
+    body="Get a licensed Kaufman County technician out to test your air pump, floats, spray pump, and control panel quickly."
+    buttonText="Request Urgent Repair"
+  />
+</BaseLayout>
