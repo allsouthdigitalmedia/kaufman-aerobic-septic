@@ -9,7 +9,6 @@ export function buildLocalBusinessSchema(pagePath = "/") {
     name: siteConfig.brandName,
     url: buildCanonical(pagePath),
     telephone: siteConfig.phoneDisplay,
-    email: siteConfig.email,
     priceRange: "$$",
     description:
       "Aerobic septic installation, emergency alarm repair, mandatory lifetime maintenance contracts, 4-month TCEQ inspections, and real estate septic inspections across Kaufman County, TX.",

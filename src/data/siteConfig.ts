@@ -7,7 +7,6 @@ export const siteConfig = {
   phoneDisplay: "(469) 369-1961",
   phoneHref: "tel:+14693691961",
   web3formsKey: "3eacecab-876a-43d0-ba8e-da4881973ac3",
-  email: "leads@kaufmanaerobicseptic.com",
   serviceCounty: "Kaufman County, TX",
   primaryCities: ["Forney", "Terrell", "Crandall", "Kaufman"],
   extendedCommunities: [
